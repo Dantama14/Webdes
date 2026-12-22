@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cari Pekerjaan di KERJAAMAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Radio+Canada+Big:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="site-logo" aria-label="Beranda KERJAAMAN">
+      <img src="img-loker/kerjaaman.png" alt="Logo KERJAAMAN" width="205" height="40">
+    </a>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <ul>
+        <li><a href="loker.html" aria-current="page">Cari Lowongan</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+      </ul>
+    </nav>
+
+    <nav class="auth-nav" aria-label="Akses akun">
+      <ul>
+        <li><a href="reviewer.html" class="link-reviewer">Reviewer</a></li>
+        <li><a href="login.html" class="btn-outline">Login</a></li>
+        <li><a href="daftar.html" class="btn-primary">Daftar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-loker" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        Cari pekerjaan di
+        <span class="brand-name">
+          <span class="brand-dark">KERJA</span><span class="brand-accent">AMAN</span>
+        </span>
+      </h1>
+      <p class="hero-subtitle">
+        Temukan peluang yang sesuai dengan bidang, lokasi, dan ekspektasi gaji Anda.
+      </p>
+
+      <form class="search-form" role="search" aria-label="Pencarian lowongan kerja" action="#" method="get">
+        <div class="search-field">
+          <img src="https://placehold.co/21x21" alt="" aria-hidden="true" width="21" height="21">
+          <label for="search-posisi">Posisi</label>
+          <select id="search-posisi" name="posisi">
+            <option value="">Semua posisi</option>
+          </select>
+        </div>
+
+        <div class="search-field">
+          <img src="https://placehold.co/21x21" alt="" aria-hidden="true" width="21" height="21">
+          <label for="search-lokasi">Lokasi</label>
+          <select id="search-lokasi" name="lokasi">
+            <option value="">Semua lokasi</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-search">Cari</button>
+      </form>
+    </section>
+
+    <section id="lowongan" class="jobs-section" aria-labelledby="jobs-heading">
+      <header class="jobs-toolbar">
+        <h2 id="jobs-heading">Lowongan</h2>
+
+        <form class="filter-form" aria-label="Filter lowongan" action="#" method="get">
+          <label for="filter-bidang" class="sr-only">Bidang</label>
+          <select id="filter-bidang" name="bidang">
+            <option value="">Semua bidang</option>
+          </select>
+
+          <label for="filter-tipe" class="sr-only">Tipe pekerjaan</label>
+          <select id="filter-tipe" name="tipe">
+            <option value="">Tipe pekerjaan</option>
+          </select>
+
+          <label for="filter-jenjang" class="sr-only">Jenjang karier</label>
+          <select id="filter-jenjang" name="jenjang">
+            <option value="">Jenjang karier</option>
+          </select>
+
+          <label for="filter-gaji" class="sr-only">Rentang gaji</label>
+          <select id="filter-gaji" name="gaji">
+            <option value="">Rentang gaji</option>
+          </select>
+        </form>
+
+        <p class="data-badge">Data contoh</p>
+      </header>
+
+      <div class="jobs-workspace">
+        <section class="job-list-panel" aria-labelledby="job-count">
+          <header class="job-list-header">
+            <h3 id="job-count">5 lowongan</h3>
+
+            <label for="sort-lowongan" class="sr-only">Urutkan lowongan</label>
+            <select id="sort-lowongan" name="urutkan">
+              <option value="terbaru">Terbaru</option>
+            </select>
+          </header>
+
+          <ul class="job-list">
+            <li>
+              <article class="job-card is-selected">
+                <header>
+                  <span class="company-badge badge-green" aria-hidden="true">DS</span>
+                  <h4>
+                    <button type="button" aria-current="true">Data Scientist</button>
+                  </h4>
+                  <p class="company-name">Nusa Iklim Labs</p>
+                </header>
+                <p class="job-salary">Rp 12–18 juta/bulan</p>
+                <p class="job-meta">Denver, CO · Purna waktu</p>
+                <footer>
+                  <p class="job-category">Data &amp; Analitik</p>
+                  <span class="job-status">Terpilih</span>
+                </footer>
+              </article>
+            </li>
+
+            <li>
+              <article class="job-card">
+                <header>
+                  <span class="company-badge badge-blue" aria-hidden="true">FE</span>
+                  <h4>
+                    <button type="button">Frontend Developer</button>
+                  </h4>
+                  <p class="company-name">Ruang Digital</p>
+                </header>
+                <p class="job-salary">Rp 9–14 juta/bulan</p>
+                <p class="job-meta">Jakarta · Hybrid</p>
+                <footer>
+                  <p class="job-category">Teknologi</p>
+                </footer>
+              </article>
+            </li>
+
+            <li>
+              <article class="job-card">
+                <header>
+                  <span class="company-badge badge-amber" aria-hidden="true">AC</span>
+                  <h4>
+                    <button type="button">Staf Akuntansi</button>
+                  </h4>
+                  <p class="company-name">Aruna Niaga</p>
+                </header>
+                <p class="job-salary">Rp 6–8 juta/bulan</p>
+                <p class="job-meta">Surabaya · Purna waktu</p>
+                <footer>
+                  <p class="job-category">Keuangan</p>
+                </footer>
+              </article>
+            </li>
+
+            <li>
+              <article class="job-card">
+                <header>
+                  <span class="company-badge badge-purple" aria-hidden="true">UX</span>
+                  <h4>
+                    <button type="button">UI/UX Designer</button>
+                  </h4>
+                  <p class="company-name">Studio Rupa</p>
+                </header>
+                <p class="job-salary">Rp 8–12 juta/bulan</p>
+                <p class="job-meta">Bandung · Hybrid</p>
+                <footer>
+                  <p class="job-category">Desain</p>
+                </footer>
+              </article>
+            </li>
+
+            <li>
+              <article class="job-card">
+                <header>
+                  <span class="company-badge badge-teal" aria-hidden="true">OP</span>
+                  <h4>
+                    <button type="button">Koordinator Operasional</button>
+                  </h4>
+                  <p class="company-name">Jalur Logistik</p>
+                </header>
+                <p class="job-salary">Rp 7–10 juta/bulan</p>
+                <p class="job-meta">Bekasi · Kontrak</p>
+                <footer>
+                  <p class="job-category">Operasional</p>
+                </footer>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <article class="job-detail" aria-labelledby="detail-title">
+          <header class="job-detail-header">
+            <div class="detail-identity">
+              <span class="company-badge badge-green" aria-hidden="true">DS</span>
+              <div>
+                <h3 id="detail-title">Data Scientist</h3>
+                <p>Nusa Iklim Labs · Denver, CO</p>
+              </div>
+              <button type="button" class="btn-verification">
+                <img src="https://placehold.co/22x22" alt="" aria-hidden="true" width="22" height="22">
+                Lihat hasil verifikasi
+              </button>
+            </div>
+
+            <div class="detail-summary">
+              <div class="detail-salary">
+                <p class="salary-amount">Rp 12–18 juta/bulan</p>
+                <small>Rentang gaji contoh</small>
+              </div>
+
+              <div class="detail-actions">
+                <button type="button" class="btn-save">Simpan</button>
+                <a href="#" class="btn-apply" target="_blank" rel="noopener noreferrer">
+                  Lamar <span aria-hidden="true">↗</span>
+                  <span class="sr-only">(membuka tautan baru)</span>
+                </a>
+              </div>
+            </div>
+
+            <nav class="detail-tabs" aria-label="Bagian detail lowongan">
+              <ul>
+                <li><a href="#informasi-lowongan" aria-current="true">Informasi lowongan</a></li>
+                <li><a href="#persyaratan">Persyaratan</a></li>
+                <li><a href="#keahlian">Keahlian</a></li>
+                <li><a href="#perusahaan">Perusahaan</a></li>
+              </ul>
+            </nav>
+          </header>
+
+          <div class="job-detail-body">
+            <section id="informasi-lowongan" aria-labelledby="info-heading">
+              <h4 id="info-heading">Informasi lowongan</h4>
+              <dl class="job-specs">
+                <div>
+                  <dt>Tipe pekerjaan</dt>
+                  <dd>Purna waktu</dd>
+                </div>
+                <div>
+                  <dt>Bidang</dt>
+                  <dd>Data &amp; Analitik</dd>
+                </div>
+                <div>
+                  <dt>Jenjang karier</dt>
+                  <dd>Menengah</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section id="deskripsi-pekerjaan" aria-labelledby="desc-heading">
+              <h4 id="desc-heading">Deskripsi pekerjaan</h4>
+              <p>
+                Help build the intelligence layer for climate action. You'll turn complex
+                sustainability data into clear, actionable insights for enterprise teams.
+              </p>
+            </section>
+
+            <section id="persyaratan" aria-labelledby="req-heading">
+              <h4 id="req-heading">Persyaratan</h4>
+              <ul>
+                <li>Terbiasa mengolah data dengan Python dan SQL.</li>
+                <li>Mampu menyampaikan temuan data dengan jelas kepada tim lintas fungsi.</li>
+              </ul>
+            </section>
+
+            <section id="keahlian" aria-labelledby="skills-heading">
+              <h4 id="skills-heading">Keahlian</h4>
+              <ul class="skill-tags">
+                <li>Python</li>
+                <li>SQL</li>
+                <li>Visualisasi data</li>
+              </ul>
+            </section>
+
+            <section id="perusahaan" aria-labelledby="company-heading">
+              <h4 id="company-heading">Tentang perusahaan</h4>
+              <p>
+                Nusa Iklim Labs adalah perusahaan contoh di bidang analitik lingkungan.
+                Lowongan dan rentang gaji pada halaman ini ditampilkan sebagai contoh desain.
+              </p>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-logo">KERJAAMAN<span class="brand-accent">.MY.ID</span></p>
+        <p>
+          Platform lowongan kerja modern yang dilengkapi dengan fitur verifikasi lowongan
+          langsung oleh admin-admin kami
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <section aria-labelledby="footer-seeker">
+          <h2 id="footer-seeker">Pencari Kerja</h2>
+          <ul>
+            <li><a href="loker.html">Cari Lowongan</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-company">
+          <h2 id="footer-company">Untuk Perusahaan</h2>
+          <ul>
+            <li><a href="#">Pasang Lowongan</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="footer-admin">
+          <h2 id="footer-admin">Admin</h2>
+          <ul>
+            <li><a href="#">Verifikasi Lowongan</a></li>
+          </ul>
+        </section>
+      </nav>
+
+      <section class="footer-newsletter" aria-labelledby="newsletter-heading">
+        <h2 id="newsletter-heading">Berlangganan Info Lowongan</h2>
+        <form action="#" method="post">
+          <label for="newsletter-email" class="sr-only">Alamat email</label>
+          <input
+            id="newsletter-email"
+            name="email"
+            type="email"
+            placeholder="Email"
+            autocomplete="email"
+            required
+          >
+          <button type="submit" aria-label="Kirim email langganan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 KERJAAMAN.MY.ID</p>
+      <nav aria-label="Informasi hukum">
+        <ul>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+          <li><a href="#">Kebijakan Privasi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

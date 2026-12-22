@@ -1,0 +1,1463 @@
+/* =========================================================
+   1. VARIABEL WARNA, TIPOGRAFI & UKURAN (STANDAR LOKER)
+   ========================================================= */
+:root {
+  /* Netral & Dasar */
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-footer-bg: #111827;
+  --color-placeholder: #4B5563;
+  --color-text-primary: #14231C;
+  --color-text-secondary: #51635A;
+
+  /* Hijau Utama & Aksen */
+  --color-neon: #14FF57;
+  --color-neon-hover: #14FE56;
+  --color-btn-apply: #14291F;
+  --color-btn-search: #143523;
+  --color-green-dark: #12653B;
+  --color-badge-green-text: #145F37;
+  --color-tab-indicator: #318758;
+  --color-selected-border: #8AC6A1;
+
+  /* Permukaan & Garis Batas */
+  --color-verification-border-hover: #BFDBC7;
+  --color-verification-border: #BFDBC8;
+  --color-search-border: #D3E2D7;
+  --color-border: #DAE5DD;
+  --color-badge-green-bg: #D8F4E2;
+  --color-green-soft: #EAF8EE;
+  --color-selected-bg: #F2FBF5;
+  --color-surface-muted: #F4F7F5;
+  --color-surface-subtle: #F8FAF9;
+
+  /* Variasi Badge Perusahaan */
+  --color-badge-blue-bg: #E4EAFF;
+  --color-badge-blue-text: #334E94;
+  --color-badge-amber-bg: #FCEDD7;
+  --color-badge-amber-text: #785118;
+  --color-badge-purple-bg: #F4E4FA;
+  --color-badge-purple-text: #77478A;
+  --color-badge-teal-bg: #E2F0F4;
+  --color-badge-teal-text: #235D6A;
+
+  /* Tipografi, Radius & Dimensi */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-nav: "Radio Canada Big", "Plus Jakarta Sans", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --radius-button: 10px;
+  --radius-card-lg: 30px;
+  --container-width: 1280px;
+
+  /* Ikon Chevron untuk Elemen Select */
+  --chevron-green: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2312653B' d='M2.5 4.25L6 8.25l3.5-4z'/%3E%3C/svg%3E");
+  --chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314231C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   2. RESET & UTILITAS GLOBAL
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-white);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd, figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.brand-accent {
+  color: var(--color-neon);
+}
+
+/* Label khusus pembaca layar */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   3. HEADER & NAVIGASI GLOBAL (DIPAKAI SEMUA HALAMAN)
+   ========================================================= */
+.site-header {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 20px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: var(--color-white);
+  font-family: var(--font-nav);
+}
+
+.site-logo img {
+  width: 205px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.main-nav ul,
+.auth-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-nav a,
+.auth-nav a {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-black);
+  line-height: 1.2;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+  opacity: 0.7;
+}
+
+.main-nav a[aria-current="page"] {
+  color: var(--color-green-dark);
+  font-weight: 600;
+}
+
+.auth-nav ul {
+  gap: 12px;
+}
+
+.link-reviewer {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-right: 4px;
+}
+
+.link-reviewer:hover {
+  opacity: 0.7;
+}
+
+.btn-outline,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 108px;
+  height: 32px;
+  padding: 0 20px;
+  border-radius: var(--radius-button);
+  font-weight: 500;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-black);
+  background-color: var(--color-white);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+.btn-primary {
+  border: 1px solid transparent;
+  background-color: var(--color-neon);
+  color: var(--color-black);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-neon-hover);
+}
+
+/* =========================================================
+   4. FOOTER GLOBAL (DIPAKAI SEMUA HALAMAN)
+   ========================================================= */
+.site-footer {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 48px clamp(24px, 4.6vw, 60px) 28px;
+  background-color: var(--color-footer-bg);
+  color: var(--color-white);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(20px, 2.5vw, 40px);
+}
+
+.footer-brand {
+  flex: 0 1 285px;
+  min-width: 210px;
+}
+
+.footer-logo {
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  margin-bottom: 14px;
+}
+
+.footer-brand p:last-child {
+  font-size: clamp(13px, 1.18vw, 15px);
+  line-height: 1.4;
+  color: var(--color-white);
+}
+
+.footer-nav {
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(18px, 2.8vw, 44px);
+}
+
+.footer-nav section {
+  white-space: nowrap;
+}
+
+.footer-nav h2,
+.footer-newsletter h2 {
+  font-size: clamp(13.5px, 1.25vw, 16px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.footer-nav a {
+  font-size: clamp(13px, 1.18vw, 15px);
+  font-weight: 400;
+  color: var(--color-white);
+}
+
+.footer-nav a:hover {
+  color: var(--color-neon);
+}
+
+.footer-newsletter {
+  flex: 0 1 240px;
+  min-width: 205px;
+}
+
+.footer-newsletter form {
+  display: flex;
+  align-items: stretch;
+  height: 39px;
+  background-color: var(--color-white);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+}
+
+.footer-newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+
+.footer-newsletter input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.footer-newsletter input:focus {
+  outline: none;
+}
+
+.footer-newsletter button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 51px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-button);
+  background-color: var(--color-neon);
+  color: var(--color-black);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.footer-newsletter button:hover {
+  background-color: var(--color-neon-hover);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 64px;
+  font-size: 15px;
+  color: var(--color-white);
+}
+
+.footer-bottom ul {
+  display: flex;
+  align-items: center;
+}
+
+.footer-bottom li + li::before {
+  content: "|";
+  margin: 0 8px;
+}
+
+.footer-bottom a:hover {
+  color: var(--color-neon);
+}
+
+/* =========================================================
+   5. HALAMAN BERANDA (index.html)
+   ========================================================= */
+.hero-beranda {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 80px) 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-beranda-kiri {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-beranda-kiri h1 {
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.sorot-hijau {
+  background-color: var(--color-neon);
+  color: var(--color-black);
+  padding: 0 8px;
+}
+
+.hero-beranda-kiri p {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: var(--color-text-secondary);
+  margin-bottom: 32px;
+}
+
+.kotak-cari {
+  display: flex;
+  max-width: 650px;
+  height: 60px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-search-border);
+  border-radius: var(--radius-button);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.kotak-cari:focus-within {
+  border-color: var(--color-tab-indicator);
+}
+
+.input-grup {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 0 16px;
+  border-right: 1px solid var(--color-border);
+}
+
+.tanpa-garis {
+  border-right: none;
+}
+
+.input-grup input {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  font-family: var(--font-nav);
+  color: var(--color-text-primary);
+  background: transparent;
+}
+
+.input-grup input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.tombol-cari {
+  width: 150px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  background-color: var(--color-btn-search);
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tombol-cari:hover {
+  background-color: var(--color-btn-apply);
+}
+
+.hero-beranda-kanan {
+  width: 340px;
+  flex-shrink: 0;
+}
+
+.hero-beranda-kanan svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fitur {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 60px 48px 100px;
+  text-align: center;
+}
+
+.fitur h2 {
+  font-family: var(--font-nav);
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  margin-bottom: 50px;
+}
+
+.fitur-isi {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 50px);
+  text-align: left;
+}
+
+.fitur-gambar {
+  flex: 1;
+}
+
+.fitur-gambar img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.fitur-teks {
+  flex: 1;
+  border-top: 1px solid var(--color-border);
+  padding-top: 20px;
+}
+
+.fitur-teks h3 {
+  font-family: var(--font-nav);
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+.fitur-teks p {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 1.4vw, 18px);
+  color: var(--color-text-secondary);
+}
+
+/* =========================================================
+   6. HALAMAN CARI LOWONGAN (loker.html)
+   ========================================================= */
+.hero-loker {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 52px 48px 34px;
+  text-align: center;
+  background-color: var(--color-white);
+}
+
+.hero-loker h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.brand-name {
+  display: block;
+  font-size: clamp(38px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.brand-dark {
+  color: var(--color-text-primary);
+}
+
+.hero-subtitle {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 845px;
+  margin: 22px auto 0;
+  padding: 8px;
+  background-color: var(--color-green-soft);
+  border: 1px solid var(--color-search-border);
+  border-radius: 18px;
+  text-align: left;
+}
+
+.search-field {
+  position: relative;
+  flex: 1.2;
+  height: 64px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-search-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.search-field:nth-of-type(2) {
+  flex: 1;
+}
+
+.search-field:focus-within {
+  border-color: var(--color-tab-indicator);
+}
+
+.search-field img {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 21px;
+  height: 21px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.search-field label {
+  position: absolute;
+  left: 50px;
+  top: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-green-dark);
+  pointer-events: none;
+}
+
+.search-field select {
+  width: 100%;
+  height: 100%;
+  padding: 26px 38px 8px 50px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent var(--chevron-green) no-repeat right 16px center / 12px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.search-field select:focus {
+  outline: none;
+}
+
+.btn-search {
+  flex-shrink: 0;
+  width: 126px;
+  height: 64px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--color-btn-search);
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-search:hover {
+  background-color: var(--color-btn-apply);
+}
+
+/* Toolbar & Filter Lowongan */
+.jobs-section {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 32px 48px 48px;
+  background-color: var(--color-surface-muted);
+}
+
+.jobs-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 18px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.jobs-toolbar h2 {
+  padding-right: 18px;
+  border-right: 1px solid var(--color-border);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-form select,
+.job-list-header select {
+  height: 36px;
+  padding: 0 32px 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface-subtle) var(--chevron-dark) no-repeat right 12px center / 12px 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  min-width: 152px;
+}
+
+.filter-form select:focus,
+.job-list-header select:focus {
+  outline: 2px solid var(--color-selected-border);
+  outline-offset: 1px;
+}
+
+.data-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 126px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Workspace 2 Kolom */
+.jobs-workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 408px) 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.job-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  margin-bottom: 12px;
+}
+
+.job-list-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.job-list-header select {
+  min-width: 125px;
+  background-color: var(--color-white);
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.job-card {
+  position: relative;
+  padding: 16px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.job-card:hover {
+  border-color: var(--color-selected-border);
+}
+
+.job-card.is-selected {
+  background-color: var(--color-selected-bg);
+  border: 1.5px solid var(--color-selected-border);
+}
+
+.job-card header {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: start;
+}
+
+.company-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.job-card .company-badge {
+  grid-row: 1 / 3;
+}
+
+.badge-green {
+  background-color: var(--color-badge-green-bg);
+  color: var(--color-badge-green-text);
+}
+
+.badge-blue {
+  background-color: var(--color-badge-blue-bg);
+  color: var(--color-badge-blue-text);
+}
+
+.badge-amber {
+  background-color: var(--color-badge-amber-bg);
+  color: var(--color-badge-amber-text);
+}
+
+.badge-purple {
+  background-color: var(--color-badge-purple-bg);
+  color: var(--color-badge-purple-text);
+}
+
+.badge-teal {
+  background-color: var(--color-badge-teal-bg);
+  color: var(--color-badge-teal-text);
+}
+
+.job-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text-primary);
+}
+
+.job-card h4 button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.job-card h4 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.job-card h4 button:focus-visible {
+  outline: none;
+}
+
+.job-card h4 button:focus-visible::after {
+  outline: 2px solid var(--color-tab-indicator);
+  outline-offset: 2px;
+}
+
+.company-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.job-salary {
+  margin: 6px 0 2px 56px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+.job-meta {
+  margin-left: 56px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.job-card footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-size: 12px;
+}
+
+.job-category {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.job-status {
+  font-weight: 700;
+  color: var(--color-green-dark);
+}
+
+/* Panel Detail Lowongan */
+.job-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-detail-header,
+.job-detail-body {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.job-detail-header {
+  padding: 24px 24px 0;
+}
+
+.detail-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.detail-identity .company-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  font-size: 17px;
+  color: var(--color-green-dark);
+}
+
+.detail-identity h3 {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.detail-identity p {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.btn-verification {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  margin-left: 8px;
+  border: 1px solid var(--color-verification-border);
+  border-radius: var(--radius-button);
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-verification:hover {
+  border-color: var(--color-verification-border-hover);
+  background-color: var(--color-selected-bg);
+}
+
+.btn-verification img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.salary-amount {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-green-dark);
+}
+
+.detail-salary small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-save,
+.btn-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: var(--radius-button);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-save {
+  min-width: 102px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.btn-save:hover {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-selected-border);
+}
+
+.btn-apply {
+  min-width: 123px;
+  background-color: var(--color-btn-apply);
+  border: 1px solid transparent;
+  color: var(--color-white);
+}
+
+.btn-apply:hover {
+  background-color: var(--color-btn-search);
+}
+
+.detail-tabs ul {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  overflow-x: auto;
+}
+
+.detail-tabs a {
+  display: inline-block;
+  padding: 16px 0 15px;
+  border-bottom: 3px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.detail-tabs a:hover {
+  color: var(--color-green-dark);
+}
+
+.detail-tabs a[aria-current="true"] {
+  font-weight: 700;
+  color: var(--color-green-dark);
+  border-bottom-color: var(--color-tab-indicator);
+}
+
+.job-detail-body {
+  padding: 24px;
+}
+
+.job-detail-body section + section {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+.job-detail-body #informasi-lowongan h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.job-detail-body h4 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  margin-bottom: 10px;
+}
+
+.job-detail-body p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.job-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.job-specs > div {
+  padding: 11px 14px;
+  background-color: var(--color-surface-subtle);
+  border-radius: 8px;
+}
+
+.job-specs dt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.job-specs dd {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+#persyaratan ul {
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 127px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-green-soft);
+  color: var(--color-green-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   7. HALAMAN LOGIN (login.html)
+   ========================================================= */
+.login-container {
+  max-width: var(--container-width);
+  margin: 40px auto 0;
+  padding: 0 48px 64px;
+  text-align: center;
+}
+
+.judul-halaman {
+  margin-bottom: 50px;
+}
+
+.judul-halaman h1 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  margin-bottom: 12px;
+}
+
+.judul-halaman p {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.pilihan-akun {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.kartu {
+  width: 300px;
+  padding: 28px 20px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card-lg);
+  box-shadow: 0 2px 10px rgba(20, 35, 28, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: border-color 0.2s ease;
+}
+
+.kartu:hover {
+  border-color: var(--color-selected-border);
+}
+
+.kartu img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  margin-bottom: 16px;
+}
+
+.kartu h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 10px;
+}
+
+.kartu p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.tombol-masuk {
+  width: 100%;
+  padding: 10px 0;
+  background-color: var(--color-btn-apply);
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: var(--radius-card-lg);
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.tombol-masuk:hover {
+  background-color: var(--color-btn-search);
+}
+
+/* =========================================================
+   8. RESPONSIVITAS (TABLET & PONSEL — STANDAR LOKER)
+   ========================================================= */
+@media (max-width: 1024px) {
+  /* Global */
+  .site-header {
+    padding: 18px 24px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer {
+    padding: 40px 32px 24px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .footer-brand,
+  .footer-newsletter {
+    flex: none;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .footer-nav {
+    flex: none;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 24px 44px;
+  }
+
+  .footer-bottom {
+    margin-top: 36px;
+  }
+
+  /* Beranda */
+  .hero-beranda {
+    flex-direction: column;
+    padding: 40px 24px;
+    gap: 32px;
+  }
+
+  .hero-beranda-kanan {
+    width: 260px;
+  }
+
+  .fitur {
+    padding: 48px 24px 72px;
+  }
+
+  .fitur-isi {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .fitur-teks {
+    width: 100%;
+  }
+
+  /* Loker */
+  .jobs-section {
+    padding: 24px 24px 36px;
+  }
+
+  .jobs-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .jobs-toolbar h2 {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .data-badge {
+    margin-left: 0;
+  }
+
+  .jobs-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  /* Login */
+  .login-container {
+    padding: 0 24px 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Global */
+  .site-header {
+    justify-content: center;
+  }
+
+  .main-nav ul,
+  .auth-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-footer {
+    padding: 32px 20px 24px;
+  }
+
+  .footer-nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-size: 26px;
+  }
+
+  /* Beranda */
+  .hero-beranda {
+    padding: 32px 16px;
+    gap: 24px;
+  }
+
+  .kotak-cari {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .input-grup {
+    height: 52px;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tanpa-garis {
+    border-bottom: 0;
+  }
+
+  .tombol-cari {
+    width: 100%;
+    height: 52px;
+  }
+
+  .hero-beranda-kanan {
+    width: 220px;
+  }
+
+  .fitur {
+    padding: 36px 16px 56px;
+  }
+
+  /* Loker */
+  .hero-loker {
+    padding: 32px 16px 24px;
+  }
+
+  .search-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-field {
+    flex: none;
+  }
+
+  .btn-search {
+    width: 100%;
+    height: 52px;
+  }
+
+  .jobs-section {
+    padding: 16px 16px 28px;
+  }
+
+  .filter-form {
+    width: 100%;
+  }
+
+  .filter-form select {
+    flex: 1 1 calc(50% - 10px);
+    min-width: 0;
+  }
+
+  .btn-verification {
+    margin-left: 0;
+  }
+
+  .detail-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-actions {
+    width: 100%;
+  }
+
+  .btn-save,
+  .btn-apply {
+    flex: 1;
+  }
+
+  .job-specs {
+    grid-template-columns: 1fr;
+  }
+
+  /* Login */
+  .login-container {
+    margin-top: 24px;
+    padding: 0 16px 48px;
+  }
+
+  .judul-halaman {
+    margin-bottom: 32px;
+  }
+
+  .kartu {
+    width: 100%;
+    max-width: 340px;
+  }
+}
