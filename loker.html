@@ -11,6 +11,7 @@
 </head>
 <body>
 
+  <!-- Header Global -->
   <header class="site-header">
     <a href="index.html" class="site-logo" aria-label="Beranda KERJAAMAN">
       <img src="img-loker/kerjaaman.png" alt="Logo KERJAAMAN" width="205" height="40">
@@ -19,7 +20,7 @@
     <nav class="main-nav" aria-label="Navigasi utama">
       <ul>
         <li><a href="loker.html" aria-current="page">Cari Lowongan</a></li>
-        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="index.html">Tentang Kami</a></li>
       </ul>
     </nav>
 
@@ -27,12 +28,14 @@
       <ul>
         <li><a href="reviewer.html" class="link-reviewer">Reviewer</a></li>
         <li><a href="login.html" class="btn-outline">Login</a></li>
-        <li><a href="daftar.html" class="btn-primary">Daftar</a></li>
+        <li><a href="login.html" class="btn-primary">Daftar</a></li>
       </ul>
     </nav>
   </header>
 
+  <!-- Konten Utama -->
   <main>
+    <!-- Bagian Hero & Pencarian -->
     <section class="hero-loker" aria-labelledby="hero-title">
       <h1 id="hero-title">
         Cari pekerjaan di
@@ -46,7 +49,7 @@
 
       <form class="search-form" role="search" aria-label="Pencarian lowongan kerja" action="#" method="get">
         <div class="search-field">
-          <img src="https://placehold.co/21x21" alt="" aria-hidden="true" width="21" height="21">
+          <img src="img-loker/Ikon Posisi.png" alt="" aria-hidden="true" width="21" height="21">
           <label for="search-posisi">Posisi</label>
           <select id="search-posisi" name="posisi">
             <option value="">Semua posisi</option>
@@ -54,7 +57,7 @@
         </div>
 
         <div class="search-field">
-          <img src="https://placehold.co/21x21" alt="" aria-hidden="true" width="21" height="21">
+          <img src="img-loker/Ikon Lokasi.png" alt="Ikon Lokasi" width="21" height="21">
           <label for="search-lokasi">Lokasi</label>
           <select id="search-lokasi" name="lokasi">
             <option value="">Semua lokasi</option>
@@ -65,6 +68,7 @@
       </form>
     </section>
 
+    <!-- Bagian Daftar Lowongan (1 Kolom Penuh) -->
     <section id="lowongan" class="jobs-section" aria-labelledby="jobs-heading">
       <header class="jobs-toolbar">
         <h2 id="jobs-heading">Lowongan</h2>
@@ -107,11 +111,11 @@
 
           <ul class="job-list">
             <li>
-              <article class="job-card is-selected">
+              <article class="job-card">
                 <header>
                   <span class="company-badge badge-green" aria-hidden="true">DS</span>
                   <h4>
-                    <button type="button" aria-current="true">Data Scientist</button>
+                    <a href="detail.html">Data Scientist</a>
                   </h4>
                   <p class="company-name">Nusa Iklim Labs</p>
                 </header>
@@ -119,7 +123,7 @@
                 <p class="job-meta">Denver, CO · Purna waktu</p>
                 <footer>
                   <p class="job-category">Data &amp; Analitik</p>
-                  <span class="job-status">Terpilih</span>
+                  <span class="job-detail-link" aria-hidden="true">Lihat Detail →</span>
                 </footer>
               </article>
             </li>
@@ -129,7 +133,7 @@
                 <header>
                   <span class="company-badge badge-blue" aria-hidden="true">FE</span>
                   <h4>
-                    <button type="button">Frontend Developer</button>
+                    <a href="detail.html">Frontend Developer</a>
                   </h4>
                   <p class="company-name">Ruang Digital</p>
                 </header>
@@ -137,6 +141,7 @@
                 <p class="job-meta">Jakarta · Hybrid</p>
                 <footer>
                   <p class="job-category">Teknologi</p>
+                  <span class="job-detail-link" aria-hidden="true">Lihat Detail →</span>
                 </footer>
               </article>
             </li>
@@ -146,7 +151,7 @@
                 <header>
                   <span class="company-badge badge-amber" aria-hidden="true">AC</span>
                   <h4>
-                    <button type="button">Staf Akuntansi</button>
+                    <a href="detail.html">Staf Akuntansi</a>
                   </h4>
                   <p class="company-name">Aruna Niaga</p>
                 </header>
@@ -154,6 +159,7 @@
                 <p class="job-meta">Surabaya · Purna waktu</p>
                 <footer>
                   <p class="job-category">Keuangan</p>
+                  <span class="job-detail-link" aria-hidden="true">Lihat Detail →</span>
                 </footer>
               </article>
             </li>
@@ -163,7 +169,7 @@
                 <header>
                   <span class="company-badge badge-purple" aria-hidden="true">UX</span>
                   <h4>
-                    <button type="button">UI/UX Designer</button>
+                    <a href="detail.html">UI/UX Designer</a>
                   </h4>
                   <p class="company-name">Studio Rupa</p>
                 </header>
@@ -171,6 +177,7 @@
                 <p class="job-meta">Bandung · Hybrid</p>
                 <footer>
                   <p class="job-category">Desain</p>
+                  <span class="job-detail-link" aria-hidden="true">Lihat Detail →</span>
                 </footer>
               </article>
             </li>
@@ -180,7 +187,7 @@
                 <header>
                   <span class="company-badge badge-teal" aria-hidden="true">OP</span>
                   <h4>
-                    <button type="button">Koordinator Operasional</button>
+                    <a href="detail.html">Koordinator Operasional</a>
                   </h4>
                   <p class="company-name">Jalur Logistik</p>
                 </header>
@@ -188,108 +195,17 @@
                 <p class="job-meta">Bekasi · Kontrak</p>
                 <footer>
                   <p class="job-category">Operasional</p>
+                  <span class="job-detail-link" aria-hidden="true">Lihat Detail →</span>
                 </footer>
               </article>
             </li>
           </ul>
         </section>
-
-        <article class="job-detail" aria-labelledby="detail-title">
-          <header class="job-detail-header">
-            <div class="detail-identity">
-              <span class="company-badge badge-green" aria-hidden="true">DS</span>
-              <div>
-                <h3 id="detail-title">Data Scientist</h3>
-                <p>Nusa Iklim Labs · Denver, CO</p>
-              </div>
-              <button type="button" class="btn-verification">
-                <img src="https://placehold.co/22x22" alt="" aria-hidden="true" width="22" height="22">
-                Lihat hasil verifikasi
-              </button>
-            </div>
-
-            <div class="detail-summary">
-              <div class="detail-salary">
-                <p class="salary-amount">Rp 12–18 juta/bulan</p>
-                <small>Rentang gaji contoh</small>
-              </div>
-
-              <div class="detail-actions">
-                <button type="button" class="btn-save">Simpan</button>
-                <a href="#" class="btn-apply" target="_blank" rel="noopener noreferrer">
-                  Lamar <span aria-hidden="true">↗</span>
-                  <span class="sr-only">(membuka tautan baru)</span>
-                </a>
-              </div>
-            </div>
-
-            <nav class="detail-tabs" aria-label="Bagian detail lowongan">
-              <ul>
-                <li><a href="#informasi-lowongan" aria-current="true">Informasi lowongan</a></li>
-                <li><a href="#persyaratan">Persyaratan</a></li>
-                <li><a href="#keahlian">Keahlian</a></li>
-                <li><a href="#perusahaan">Perusahaan</a></li>
-              </ul>
-            </nav>
-          </header>
-
-          <div class="job-detail-body">
-            <section id="informasi-lowongan" aria-labelledby="info-heading">
-              <h4 id="info-heading">Informasi lowongan</h4>
-              <dl class="job-specs">
-                <div>
-                  <dt>Tipe pekerjaan</dt>
-                  <dd>Purna waktu</dd>
-                </div>
-                <div>
-                  <dt>Bidang</dt>
-                  <dd>Data &amp; Analitik</dd>
-                </div>
-                <div>
-                  <dt>Jenjang karier</dt>
-                  <dd>Menengah</dd>
-                </div>
-              </dl>
-            </section>
-
-            <section id="deskripsi-pekerjaan" aria-labelledby="desc-heading">
-              <h4 id="desc-heading">Deskripsi pekerjaan</h4>
-              <p>
-                Help build the intelligence layer for climate action. You'll turn complex
-                sustainability data into clear, actionable insights for enterprise teams.
-              </p>
-            </section>
-
-            <section id="persyaratan" aria-labelledby="req-heading">
-              <h4 id="req-heading">Persyaratan</h4>
-              <ul>
-                <li>Terbiasa mengolah data dengan Python dan SQL.</li>
-                <li>Mampu menyampaikan temuan data dengan jelas kepada tim lintas fungsi.</li>
-              </ul>
-            </section>
-
-            <section id="keahlian" aria-labelledby="skills-heading">
-              <h4 id="skills-heading">Keahlian</h4>
-              <ul class="skill-tags">
-                <li>Python</li>
-                <li>SQL</li>
-                <li>Visualisasi data</li>
-              </ul>
-            </section>
-
-            <section id="perusahaan" aria-labelledby="company-heading">
-              <h4 id="company-heading">Tentang perusahaan</h4>
-              <p>
-                Nusa Iklim Labs adalah perusahaan contoh di bidang analitik lingkungan.
-                Lowongan dan rentang gaji pada halaman ini ditampilkan sebagai contoh desain.
-              </p>
-            </section>
-          </div>
-        </article>
       </div>
     </section>
   </main>
 
+  <!-- Footer Global -->
   <footer class="site-footer">
     <div class="footer-top">
       <div class="footer-brand">
