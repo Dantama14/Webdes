@@ -1,160 +1,979 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data Scientist - KERJAAMAN</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasil Verifikasi Lowongan — KERJAAMAN.MY.ID</title>
+
+  <!-- Font Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ================================
+       COLOR PALETTE (15 Warna)
+    ================================= */
+    :root {
+      --black: #000000;
+      --dark-footer: #111827;
+      --text-primary: #14231B;
+      --green-dark: #146B3C;
+      --green-bright: #14FF57;
+      --utama: #14FE56;
+      --text-placeholder: #4B5563;
+      --text-secondary: #5D6D63;
+      --border-card: #DCE7DF;
+      --bg-notice: #EAF2ED;
+      --bg-soft-green: #EAF8EF;
+      --bg-page: #F6F8F7;
+      --white: #FFFFFF;
+      --white-30: rgba(255, 255, 255, 0.30);
+      --white-0: rgba(255, 255, 255, 0);
+
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    /* ================================
+       RESET & BASE
+    ================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1104px;
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ================================
+       HEADER & NAVBAR
+    ================================= */
+    .site-header {
+      background-color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 1px 0 var(--white-30);
+    }
+
+    .navbar {
+      max-width: 1280px;
+      min-height: 76px;
+      margin-inline: auto;
+      padding: 16px 32px;
+      background-color: var(--white-0);
+      backdrop-filter: blur(32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--black);
+    }
+
+    .brand-logo-text span {
+      color: var(--utama);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--black);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--green-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-link-reviewer {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-right: 4px;
+    }
+
+    .nav-link-reviewer:hover,
+    .nav-link-reviewer:focus-visible {
+      color: var(--green-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 112px;
+      height: 36px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--black);
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      border: 1px solid var(--black);
+    }
+
+    .btn-primary {
+      background-color: var(--green-bright);
+      border: 1px solid transparent;
+    }
+
+    /* ================================
+       MAIN CONTENT
+    ================================= */
+    main {
+      flex: 1;
+      padding: 40px 24px 56px;
+    }
+
+    .main-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      position: relative;
+      background-color: var(--bg-soft-green);
+      border-radius: 18px;
+      padding: 28px 32px;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 64px;
+      width: 4px;
+      height: 48px;
+      background-color: var(--utama);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 19px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 3.5vw, 36px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .hero-description {
+      max-width: 740px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 23px;
+      color: var(--text-secondary);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 20px;
+      color: var(--green-dark);
+    }
+
+    .hero-stat {
+      flex-shrink: 0;
+      width: 180px;
+      min-height: 160px;
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--green-dark);
+    }
+
+    .hero-stat-label {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 22px;
+      color: var(--text-secondary);
+    }
+
+    /* Verification List Section */
+    .verification-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 34px;
+      color: var(--text-primary);
+    }
+
+    .section-header p {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--text-secondary);
+    }
+
+    .verification-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .aspect-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .aspect-card[open] {
+      border-color: var(--green-dark);
+    }
+
+    .aspect-summary {
+      list-style: none;
+      padding: 24px;
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+    }
+
+    .aspect-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .aspect-summary:focus-visible {
+      outline: 2px solid var(--green-dark);
+      outline-offset: -2px;
+      border-radius: 12px;
+    }
+
+    .aspect-number {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--bg-soft-green);
+      color: var(--green-dark);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aspect-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .aspect-info h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 28px;
+      color: var(--text-primary);
+    }
+
+    .aspect-info p {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--text-secondary);
+    }
+
+    .aspect-toggle {
+      flex-shrink: 0;
+      width: 112px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: var(--bg-soft-green);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .aspect-summary:hover .aspect-toggle {
+      background-color: var(--border-card);
+    }
+
+    .aspect-chevron {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .aspect-card[open] .aspect-chevron {
+      transform: rotate(180deg);
+    }
+
+    .aspect-detail {
+      border-top: 1px solid var(--border-card);
+      padding: 16px 24px 20px 84px;
+      background-color: var(--bg-page);
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--text-secondary);
+    }
+
+    /* Notice Callout */
+    .notice-box {
+      background-color: var(--bg-notice);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notice-box h2 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 23px;
+      color: var(--text-primary);
+    }
+
+    .notice-box p {
+      max-width: 1040px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 22px;
+      color: var(--text-secondary);
+    }
+
+    /* ================================
+       FOOTER
+    ================================= */
+    .site-footer {
+      background-color: var(--dark-footer);
+      color: var(--white);
+      padding: 48px 32px 28px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr auto auto auto 1.2fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .footer-brand-title {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--white);
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand-title span {
+      color: var(--green-bright);
+    }
+
+    .footer-description {
+      max-width: 285px;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--white);
+    }
+
+    .footer-nav-group h2 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--white);
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+
+    .footer-nav-group a {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--white);
+      transition: color 0.15s ease;
+    }
+
+    .footer-nav-group a:hover,
+    .footer-nav-group a:focus-visible {
+      color: var(--green-bright);
+    }
+
+    .newsletter-section h2 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 240px;
+      height: 40px;
+      background-color: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      outline: none;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-primary);
+      background-color: transparent;
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--text-placeholder);
+    }
+
+    .newsletter-submit {
+      flex-shrink: 0;
+      width: 51px;
+      height: 100%;
+      border: 0;
+      border-radius: 10px;
+      background-color: var(--green-bright);
+      color: var(--black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .newsletter-submit:hover {
+      opacity: 0.9;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--white);
+    }
+
+    .footer-legal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-legal a:hover,
+    .footer-legal a:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* ================================
+       RESPONSIVE
+    ================================= */
+    @media (max-width: 1024px) {
+      .footer-top {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .footer-brand {
+        grid-column: span 3;
+      }
+
+      .newsletter-section {
+        grid-column: span 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-wrap: wrap;
+        padding: 16px 20px;
+        gap: 14px;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid var(--border-card);
+      }
+
+      .nav-actions {
+        margin-left: auto;
+      }
+
+      .btn {
+        min-width: auto;
+        padding: 0 14px;
+        font-size: 14px;
+      }
+
+      .hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+      }
+
+      .hero-card::before {
+        top: 56px;
+        height: 40px;
+      }
+
+      .hero-stat {
+        width: 100%;
+        min-height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .hero-stat-label {
+        margin-top: 0;
+      }
+
+      .aspect-summary {
+        flex-wrap: wrap;
+        padding: 20px;
+        gap: 14px;
+      }
+
+      .aspect-info {
+        min-width: 180px;
+      }
+
+      .aspect-toggle {
+        margin-left: auto;
+      }
+
+      .aspect-detail {
+        padding: 16px 20px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .footer-brand,
+      .newsletter-section {
+        grid-column: span 1;
+      }
+    }
+  </style>
 </head>
-<body style="margin:0;background:#f8f9fa;color:#131a2a;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:12px;line-height:1.6;">
+<body>
+  <!-- HEADER / NAVIGASI -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="/" class="brand-logo" aria-label="Beranda KERJAAMAN">
+        <svg width="38" height="34" viewBox="0 0 38 34" fill="none" aria-hidden="true">
+          <path
+            d="M13 7V5C13 3.343 14.343 2 16 2H22C23.657 2 25 3.343 25 5V7"
+            stroke="#000000"
+            stroke-width="2.6"
+            stroke-linecap="round"
+          />
+          <rect x="2" y="7" width="34" height="24" rx="5" fill="#14FE56" />
+          <path
+            d="M2 12C2 9.239 4.239 7 7 7H31C33.761 7 36 9.239 36 12V16.5C36 17.6 35.1 18.5 34 18.5H4C2.9 18.5 2 17.6 2 16.5V12Z"
+            fill="#14FF57"
+            stroke="#146B3C"
+            stroke-opacity="0.2"
+          />
+          <rect x="16" y="15.5" width="6" height="5.5" rx="1.5" fill="#FFFFFF" stroke="#146B3C" stroke-width="1.2" />
+        </svg>
+        <span class="brand-logo-text">KERJA<span>AMAN</span></span>
+      </a>
 
-  <!-- Navbar -->
-  <header style="background:#fff;border-bottom:1px solid #e8eaed;">
-  <div style="max-width:1140px;margin:auto;padding:14px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;">
-    <div style="display:flex;align-items:center;font-size:21px;font-weight:800;">
-      <img src="img/logo.jpg" alt="" style="width:28px;height:auto;margin-right:6px;">KERJA<span style="color:#12c45c;">AMAN</span>
-    </div>
-    <nav style="display:flex;gap:22px;font-weight:600;font-size:13px;">
-      <a href="#" style="color:inherit;text-decoration:none;">Cari Lowongan</a>
-      <a href="#" style="color:inherit;text-decoration:none;">Tentang Kami</a>
+      <ul class="nav-links">
+        <li><a href="#cari-lowongan">Cari Lowongan</a></li>
+        <li><a href="#tentang-kami">Tentang Kami</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#reviewer" class="nav-link-reviewer">Reviewer</a>
+        <a href="#login" class="btn btn-outline">Login</a>
+        <a href="#daftar" class="btn btn-primary">Daftar</a>
+      </div>
     </nav>
-    <div style="display:flex;gap:10px;align-items:center;font-weight:700;">
-      <a href="#" style="color:inherit;">Reviewer</a>
-      <a href="#" style="color:inherit;text-decoration:none;border:1px solid #131a2a;border-radius:7px;padding:6px 28px;">Login</a>
-      <a href="#" style="color:inherit;text-decoration:none;background:#1ee66b;border-radius:7px;padding:7px 28px;">Daftar</a>
-    </div>
-  </div>
-</header>
+  </header>
 
-  <main style="max-width:920px;margin:auto;padding:20px 24px 90px;">
-    <div style="text-align:center;margin-bottom:16px;">
-      <a href="#" style="color:#7b818c;text-decoration:none;">&larr; Kembali ke pencarian lowongan</a>
-    </div>
-
-    <!-- Header lowongan -->
-    <section style="background:#fff;border:1px solid #e8eaed;border-radius:12px;padding:22px 22px 0;">
-      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid #eceef1;">
-        <img src="img/ds.jpeg" alt="Logo Perusahaan" style="width:64px;height:64px;border-radius:8px;">
-          <h1 style="display:inline;font-size:22px;margin:0 8px 0 0;">Data Scientist</h1>
-          <span style="background:#e7f9ee;color:#12843f;border:1px solid #9fe3bb;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;white-space:nowrap;">&#10003; Terverifikasi KerjaAman</span>
-          <div style="margin:4px 0 8px;font-weight:600;">Nusa Iklim Labs · Jakarta Selatan (Hybrid)</div>
-          <span style="background:#e7f9ee;color:#12703a;border-radius:6px;padding:5px 10px;font-weight:700;">Rp 12 – 18 juta / bulan</span>
-          <span style="color:#7b818c;font-size:11px;margin-left:8px;">Diposting 2 hari lalu · 45 pelamar</span>
+  <!-- KONTEN UTAMA -->
+  <main>
+    <div class="container main-stack">
+      <!-- Hero Section -->
+      <section class="hero-card" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Transparansi Lowongan</p>
+          <h1 id="hero-title" class="hero-title">Hasil Verifikasi Lowongan</h1>
+          <p class="hero-description">
+            Kenali informasi yang kami tinjau agar Anda dapat memahami hasil verifikasi sebelum melamar pekerjaan.
+          </p>
+          <p class="hero-note">Buka setiap detail untuk mengetahui apa yang diperiksa.</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;width:140px;">
-          <button type="button" style="background:#1ee66b;border:0;border-radius:7px;padding:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;">Lamar Sekarang &#8599;</button>
-          <button type="button" style="background:#fff;border:1px solid #e8eaed;border-radius:7px;padding:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;">Simpan Lowongan</button>
+
+        <div class="hero-stat" aria-label="6 aspek yang ditinjau">
+          <span class="hero-stat-number">6</span>
+          <span class="hero-stat-label">Aspek yang<br />ditinjau</span>
         </div>
-      </div>
-      <nav style="display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-top:12px;">
-        <a href="#info" style="color:#131a2a;text-decoration:none;font-weight:700;border-bottom:3px solid #1ee66b;padding-bottom:10px;">Informasi Pekerjaan</a>
-        <a href="#deskripsi" style="color:#7b818c;text-decoration:none;">Deskripsi &amp; Persyaratan</a>
-        <a href="#keahlian" style="color:#7b818c;text-decoration:none;">Keahlian</a>
-        <a href="#perusahaan" style="color:#7b818c;text-decoration:none;">Tentang Perusahaan</a>
-        <a href="#serupa" style="color:#7b818c;text-decoration:none;">Lowongan Serupa</a>
-      </nav>
-    </section>
+      </section>
 
-    <!-- Detail pekerjaan -->
-    <section style="background:#fff;border:1px solid #e8eaed;border-radius:12px;padding:8px 22px 14px;margin-top:16px;">
-      <h2 id="info" style="font-size:14px;">Informasi Pekerjaan</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-        <div style="background:#f8f9fa;border:1px solid #eceef1;border-radius:8px;padding:10px;"><small style="color:#7b818c;">Tipe Pekerjaan</small><br><b>Purna Waktu (Full-time)</b></div>
-        <div style="background:#f8f9fa;border:1px solid #eceef1;border-radius:8px;padding:10px;"><small style="color:#7b818c;">Bidang</small><br><b>Data &amp; Analitik</b></div>
-        <div style="background:#f8f9fa;border:1px solid #eceef1;border-radius:8px;padding:10px;"><small style="color:#7b818c;">Jenjang Karier</small><br><b>Menengah (Mid-level)</b></div>
-        <div style="background:#f8f9fa;border:1px solid #eceef1;border-radius:8px;padding:10px;"><small style="color:#7b818c;">Pendidikan Minimal</small><br><b>S1 Statistika / Ilmu Komputer</b></div>
-        <div style="background:#f8f9fa;border:1px solid #eceef1;border-radius:8px;padding:10px;"><small style="color:#7b818c;">Pengalaman</small><br><b>2 – 4 Tahun</b></div>
-        <div style="background:#f8f9fa;border:1px solid #eceef1;border-radius:8px;padding:10px;"><small style="color:#7b818c;">Sistem Kerja</small><br><b>Hybrid · Jakarta Selatan</b></div>
-      </div>
+      <!-- Daftar Aspek Verifikasi -->
+      <section class="verification-section" aria-labelledby="verification-heading">
+        <header class="section-header">
+          <h2 id="verification-heading">Apa saja yang diverifikasi?</h2>
+          <p>Pilih Detail pada setiap poin untuk membaca penjelasannya.</p>
+        </header>
 
-      <h2 id="deskripsi" style="font-size:14px;margin-top:22px;">Deskripsi Pekerjaan</h2>
-      <p>Bergabunglah bersama tim Nusa Iklim Labs untuk membangun lapisan kecerdasan data bagi aksi keberlanjutan perusahaan. Anda akan mengolah data lingkungan berskala besar menjadi insight bisnis yang akurat dan mudah ditindaklanjuti.</p>
-      <ul style="padding-left:16px;">
-        <li>Merancang dan melatih model prediktif menggunakan Python serta pipeline SQL.</li>
-        <li>Menyusun visualisasi data dan dashboard metrik untuk pemangku kepentingan.</li>
-        <li>Berkolaborasi dengan tim produk dan rekayasa data untuk integrasi model ke produksi.</li>
-      </ul>
+        <ol class="verification-list">
+          <li>
+            <details class="aspect-card">
+              <summary class="aspect-summary">
+                <span class="aspect-number" aria-hidden="true">01</span>
+                <div class="aspect-info">
+                  <h3>Identitas Perusahaan</h3>
+                  <p>Identitas perusahaan jelas dan lengkap.</p>
+                </div>
+                <span class="aspect-toggle">
+                  Detail
+                  <svg class="aspect-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="aspect-detail">
+                <p>Tim memeriksa kelengkapan dan kejelasan nama serta identitas perusahaan yang tercantum pada lowongan.</p>
+              </div>
+            </details>
+          </li>
 
-      <h2 style="font-size:14px;margin-top:22px;">Persyaratan</h2>
-      <ul style="padding-left:16px;">
-        <li>Pendidikan minimal S1 di bidang Ilmu Komputer, Statistika, Matematika, atau bidang terkait.</li>
-        <li>Berpengalaman minimal 2 tahun mengolah data dengan Python (Pandas, Scikit-learn) dan SQL.</li>
-        <li>Memahami teknik pemodelan statistik, machine learning, serta evaluasi model.</li>
-        <li>Mampu mempresentasikan temuan data secara jelas kepada tim lintas fungsi.</li>
-      </ul>
+          <li>
+            <details class="aspect-card">
+              <summary class="aspect-summary">
+                <span class="aspect-number" aria-hidden="true">02</span>
+                <div class="aspect-info">
+                  <h3>Situs Resmi Perusahaan</h3>
+                  <p>Informasi lowongan sesuai dengan sumber resmi perusahaan.</p>
+                </div>
+                <span class="aspect-toggle">
+                  Detail
+                  <svg class="aspect-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="aspect-detail">
+                <p>Kesesuaian isi pengumuman lowongan dibandingkan dengan informasi yang dipublikasikan pada situs atau sumber resmi perusahaan.</p>
+              </div>
+            </details>
+          </li>
 
-      <h2 id="keahlian" style="font-size:14px;margin-top:22px;">Keahlian yang Dibutuhkan</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;color:#12703a;font-weight:700;font-size:11px;">
-        <span style="background:#e7f9ee;border-radius:6px;padding:5px 12px;">Python</span>
-        <span style="background:#e7f9ee;border-radius:6px;padding:5px 12px;">SQL</span>
-        <span style="background:#e7f9ee;border-radius:6px;padding:5px 12px;">Machine Learning</span>
-        <span style="background:#e7f9ee;border-radius:6px;padding:5px 12px;">Visualisasi Data</span>
-        <span style="background:#e7f9ee;border-radius:6px;padding:5px 12px;">Statistika</span>
-      </div>
+          <li>
+            <details class="aspect-card">
+              <summary class="aspect-summary">
+                <span class="aspect-number" aria-hidden="true">03</span>
+                <div class="aspect-info">
+                  <h3>Alamat Perusahaan</h3>
+                  <p>Alamat perusahaan ditemukan dan dapat dikonfirmasi.</p>
+                </div>
+                <span class="aspect-toggle">
+                  Detail
+                  <svg class="aspect-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="aspect-detail">
+                <p>Lokasi kantor atau alamat perusahaan yang dicantumkan diperiksa agar dapat ditemukan dan dikonfirmasi.</p>
+              </div>
+            </details>
+          </li>
 
-      <h2 id="perusahaan" style="font-size:14px;margin-top:22px;">Tentang Perusahaan</h2>
-      <p>Nusa Iklim Labs adalah perusahaan teknologi analitik lingkungan yang membantu perusahaan di Indonesia memantau dan mengurangi jejak karbon melalui platform berbasis data. Seluruh lowongan dan legalitas perusahaan telah melalui proses verifikasi tim KerjaAman.</p>
-    </section>
+          <li>
+            <details class="aspect-card">
+              <summary class="aspect-summary">
+                <span class="aspect-number" aria-hidden="true">04</span>
+                <div class="aspect-info">
+                  <h3>Kontak Resmi</h3>
+                  <p>Kontak perekrutan sesuai dengan informasi resmi perusahaan.</p>
+                </div>
+                <span class="aspect-toggle">
+                  Detail
+                  <svg class="aspect-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="aspect-detail">
+                <p>Alamat email atau kontak perekrutan yang digunakan ditinjau agar sesuai dengan kanal resmi milik perusahaan.</p>
+              </div>
+            </details>
+          </li>
 
-    <!-- Lowongan serupa -->
-    <div id="serupa" style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
-      <h2 style="font-size:15px;margin:0;">Lowongan Serupa</h2>
-      <a href="#" style="color:#12843f;font-weight:700;text-decoration:none;">Lihat semua lowongan &rarr;</a>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px;">
-      <article style="background:#fff;border:1px solid #e8eaed;border-radius:10px;padding:14px;">
-        <div style="display:flex;gap:10px;margin-bottom:10px;">
-          <b style="background:#e7f9ee;color:#12703a;border-radius:8px;width:34px;line-height:34px;text-align:center;">SD</b>
-          <div><b>Data Analyst</b><br><small style="color:#7b818c;">PT Sinar Data Nusantara · Jakarta Pusat</small></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#12843f;font-size:10px;font-weight:700;"><span style="background:#e7f9ee;padding:3px 8px;border-radius:5px;">Rp 10 – 15 juta/bln</span><span>&#10003; Terverifikasi</span></div>
-      </article>
-      <article style="background:#fff;border:1px solid #e8eaed;border-radius:10px;padding:14px;">
-        <div style="display:flex;gap:10px;margin-bottom:10px;">
-          <b style="background:#e7f9ee;color:#12703a;border-radius:8px;width:34px;line-height:34px;text-align:center;">AC</b>
-          <div><b>Machine Learning Engineer</b><br><small style="color:#7b818c;">Awan Cerdas Indonesia · Bandung</small></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#12843f;font-size:10px;font-weight:700;"><span style="background:#e7f9ee;padding:3px 8px;border-radius:5px;">Rp 15 – 22 juta/bln</span><span>&#10003; Terverifikasi</span></div>
-      </article>
-      <article style="background:#fff;border:1px solid #e8eaed;border-radius:10px;padding:14px;">
-        <div style="display:flex;gap:10px;margin-bottom:10px;">
-          <b style="background:#e7f9ee;color:#12703a;border-radius:8px;width:34px;line-height:34px;text-align:center;">FM</b>
-          <div><b>Business Intelligence</b><br><small style="color:#7b818c;">FinTech Maju Bersama · Jakarta Selatan</small></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#12843f;font-size:10px;font-weight:700;"><span style="background:#e7f9ee;padding:3px 8px;border-radius:5px;">Rp 11 – 16 juta/bln</span><span>&#10003; Terverifikasi</span></div>
-      </article>
-      <article style="background:#fff;border:1px solid #e8eaed;border-radius:10px;padding:14px;">
-        <div style="display:flex;gap:10px;margin-bottom:10px;">
-          <b style="background:#e7f9ee;color:#12703a;border-radius:8px;width:34px;line-height:34px;text-align:center;">KD</b>
-          <div><b>Analytics Engineer</b><br><small style="color:#7b818c;">Karya Digital Mandiri · Yogyakarta (Remote)</small></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;color:#12843f;font-size:10px;font-weight:700;"><span style="background:#e7f9ee;padding:3px 8px;border-radius:5px;">Rp 12 – 17 juta/bln</span><span>&#10003; Terverifikasi</span></div>
-      </article>
+          <li>
+            <details class="aspect-card">
+              <summary class="aspect-summary">
+                <span class="aspect-number" aria-hidden="true">05</span>
+                <div class="aspect-info">
+                  <h3>Informasi Lowongan</h3>
+                  <p>Informasi posisi, kualifikasi, dan persyaratan dijelaskan dengan lengkap.</p>
+                </div>
+                <span class="aspect-toggle">
+                  Detail
+                  <svg class="aspect-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="aspect-detail">
+                <p>Rincian posisi yang dibuka, kualifikasi pelamar, serta persyaratan kerja ditinjau kelengkapannya sebelum ditampilkan.</p>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details class="aspect-card">
+              <summary class="aspect-summary">
+                <span class="aspect-number" aria-hidden="true">06</span>
+                <div class="aspect-info">
+                  <h3>Riwayat Laporan Pengguna</h3>
+                  <p>Riwayat laporan tersedia dan telah ditinjau.</p>
+                </div>
+                <span class="aspect-toggle">
+                  Detail
+                  <svg class="aspect-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="aspect-detail">
+                <p>Catatan laporan dari pengguna sebelumnya terkait perusahaan atau lowongan terkait ikut ditinjau sebagai bahan evaluasi.</p>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Catatan Kehati-hatian -->
+      <aside class="notice-box" aria-labelledby="notice-title">
+        <h2 id="notice-title">Tetap cermat saat melamar</h2>
+        <p>
+          Verifikasi membantu Anda menilai informasi, bukan jaminan mutlak. Jangan membayar biaya rekrutmen dan pastikan komunikasi dilakukan melalui kanal resmi perusahaan.
+        </p>
+      </aside>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer style="background:#131a2a;color:#fff;">
-    <div style="max-width:1140px;margin:auto;padding:28px 24px 18px;">
-      <div style="display:flex;flex-wrap:wrap;gap:24px;">
-        <div style="flex:2 1 230px;">
-          <div style="font-size:22px;font-weight:800;">KERJAAMAN<span style="color:#1ee66b;">.MY.ID</span></div>
-          <p style="max-width:240px;color:#c5c9d3;">Platform lowongan kerja modern yang dilengkapi dengan fitur verifikasi lowongan langsung oleh admin-admin kami</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="footer-brand-title">KERJAAMAN<span>.MY.ID</span></a>
+          <p class="footer-description">
+            Platform lowongan kerja modern yang dilengkapi dengan fitur verifikasi lowongan langsung oleh admin-admin kami
+          </p>
         </div>
-        <div style="flex:1 1 110px;"><b>Pencari Kerja</b><br><br><a href="#" style="color:inherit;text-decoration:none;">Cari Lowongan</a></div>
-        <div style="flex:1 1 110px;"><b>Untuk Perusahaan</b><br><br><a href="#" style="color:inherit;text-decoration:none;">Pasang Lowongan</a></div>
-        <div style="flex:1 1 110px;"><b>Admin</b><br><br><a href="#" style="color:inherit;text-decoration:none;">Verifikasi Lowongan</a></div>
-        <div style="flex:1 1 210px;">
-          <b>Berlangganan Info Lowongan</b>
-          <div style="display:flex;background:#fff;border-radius:8px;padding:3px;margin-top:10px;">
-            <input type="email" placeholder="Email" aria-label="Email" style="flex:1;min-width:0;border:0;padding:6px 8px;">
-            <button type="button" aria-label="Berlangganan" style="background:#1ee66b;border:0;border-radius:6px;width:34px;cursor:pointer;">&#8599;</button>
-          </div>
-        </div>
+
+        <nav class="footer-nav-group" aria-labelledby="footer-pencari">
+          <h2 id="footer-pencari">Pencari Kerja</h2>
+          <ul>
+            <li><a href="#cari-lowongan">Cari Lowongan</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-group" aria-labelledby="footer-perusahaan">
+          <h2 id="footer-perusahaan">Untuk Perusahaan</h2>
+          <ul>
+            <li><a href="#pasang-lowongan">Pasang Lowongan</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav-group" aria-labelledby="footer-admin">
+          <h2 id="footer-admin">Admin</h2>
+          <ul>
+            <li><a href="#verifikasi-lowongan">Verifikasi Lowongan</a></li>
+          </ul>
+        </nav>
+
+        <section class="newsletter-section" aria-labelledby="newsletter-heading">
+          <h2 id="newsletter-heading">Berlangganan Info Lowongan</h2>
+          <form class="newsletter-form" action="#" method="post">
+            <label for="newsletter-email" class="sr-only">Alamat email</label>
+            <input
+              id="newsletter-email"
+              class="newsletter-input"
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+            />
+            <button type="submit" class="newsletter-submit" aria-label="Kirim langganan email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M7 17L17 7M17 7H8M17 7V16"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+        </section>
       </div>
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px;">
-        <span>2026 KERJAAMAN.MY.ID</span>
-        <span><a href="#" style="color:inherit;text-decoration:none;">Syarat &amp; Ketentuan</a> | <a href="#" style="color:inherit;text-decoration:none;">Kebijakan Privasi</a></span>
+
+      <div class="footer-bottom">
+        <p>2026 KERJAAMAN.MY.ID</p>
+        <div class="footer-legal">
+          <a href="#syarat-ketentuan">Syarat &amp; Ketentuan</a>
+          <span aria-hidden="true">|</span>
+          <a href="#kebijakan-privasi">Kebijakan Privasi</a>
+        </div>
       </div>
     </div>
   </footer>
